@@ -1,0 +1,47 @@
+
+<input class="form-control" type="text"  placeholder="enter color" [(ngModel)]="color">
+<h2 class="text-center mb-3"    [style.backgroundColor]="color" >{{ title }}</h2>
+<input type="submit" value="save"   (click)="show()">
+<table class="table table-bordered table-striped table-hover text-center">
+
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Description</th>
+      <th>Quantity</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let i of products; let index = index   let p = index">
+      <td>{{ i.id }}</td>
+      <td>{{ i.name }}</td>
+      <td>{{ i.price | currency:'USD' }}</td>
+      <td>{{ i.description }}</td>
+      <td>
+        <span
+          [ngClass]="{
+            'text-danger fw-bold': i.quantity == 0,
+            'text-success': i.quantity > 0
+          }">
+          {{ i.quantity }}
+        </span>
+      </td>
+
+      <td>
+        <button class="btn btn-sm btn-primary me-1">Edit</button>
+        <button class="btn btn-sm btn-danger">Delete</button>
+        <button class="btn btn-sm btn-secondary"  (click)="buyProduct(p)"  [disabled]="i.quantity ==0" >buy</button>
+      </td>
+    </tr>
+
+    <!-- Tableau vide -->
+    <tr *ngIf="products.length === 0">
+      <td colspan="6" class="text-muted">No products found</td>
+    </tr>
+  </tbody>
+
+</table>

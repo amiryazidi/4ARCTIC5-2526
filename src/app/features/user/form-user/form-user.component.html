@@ -1,0 +1,31 @@
+
+
+<h1>formControl</h1>
+ <label>userName</label>
+ <input class="form-control" type="text" placeholder="enterUsername" [formControl]="us">
+ <label>password</label>
+ <input class="form-control" type="text" placeholder="enterPassword" [formControl]="password">
+
+ <button class="btn btn-primary" [disabled]="us.invalid || password.invalid" (click)="save()">save</button>
+
+ <h1>FormGroup</h1>
+
+ <form [formGroup]="formUser">
+<label>userName</label>
+ <input class="form-control" type="text" placeholder="enterUsername" formControlName="username">
+ <div ngClass="alert alert-danger" *ngIf="f['username'].invalid && f['username'].touched" class="text-danger">
+  <p *ngIf="f['username'].hasError('required')"> username required </p>
+  <p *ngIf="f['username'].hasError('minlength')"> minLegth 5 caracters</p>
+  </div>
+ <label>password</label>
+ <input class="form-control" type="text" placeholder="enterPassword" formControlName="password"> >
+ <label>email</label>
+ <input class="form-control" type="text" placeholder="enterEmail" formControlName="email">
+ <label>address</label>
+ <input class="form-control" type="text" placeholder="enterAddress" formControlName="address">
+  <label>telephone</label>
+ <input class="form-control" type="text" placeholder="enterTelephone" formControlName="telephone">
+  <label>cin</label>
+ <input class="form-control" type="text" placeholder="enterCin" formControlName="cin">
+ <button class="btn btn-primary" [disabled]="formUser.invalid" (click)="save()">save</button>
+</form>
